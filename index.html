@@ -21,9 +21,23 @@
         document.body.appendChild(container);
 
 // change colour on mouse over
-container.addEventListener("mouseover", (event) => {
-    event.target.style.background = "Black";
-})
+            
+function colourPanel(event) { //function to colour panel
+    if (event.target.classList.contains("grid-item")) {
+        event.target.style.background = "black";
+    }
+}
+
+container.addEventListener("mousedown", (event) => { //get first panel on click
+    event.preventDefault(); //prevent click and drag in browser
+    colourPanel(event);
+});
+
+container.addEventListener("mouseover", (event) => { //get mouse trail 
+    if (event.buttons === 1) { //only while left mouse is held
+        colourPanel(event);
+    }    
+});
 
 </script>
 </body>
