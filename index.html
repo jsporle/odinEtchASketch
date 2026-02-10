@@ -11,14 +11,22 @@
 // 16x16 grid of square divs inside a container div
     const container = document.createElement("div");
     container.classList.add("grid-container");
-        
-        for (let gridCounter = 0; gridCounter < 256; gridCounter++) {
+        document.body.appendChild(container);
+    
+// pixel density function
+
+function setPixelDensity(pixelValue) {
+    container.innerHTML = "";
+    const size = 100 / pixelValue;
+    
+    for (let gridCounter = 0; gridCounter < (pixelValue ** 2); gridCounter++) {
             const gridPanel = document.createElement("div");
             gridPanel.classList.add("grid-item");
+            gridPanel.style.flexBasis = `${size}%`;
             container.appendChild(gridPanel);
             }
-
-        document.body.appendChild(container);
+    
+}
 
 // drawing functionality            
 function colourPanel(event) { //left click draws, right click erases
@@ -41,11 +49,30 @@ container.addEventListener("mouseover", (event) => { //get mouse trail
         colourPanel(event);
     });
 
-//user can choose pixel density up to 100px
+//create menu section
 const menu = document.createElement("div");
 menu.classList.add("user-menu")
 
-document.body.appendChild(menu)
+//slider for user to choose pixel density up to 100px
+const sliderPixelDensity = document.createElement("input");
+sliderPixelDensity.classList.add("pixel-density-slider");
+sliderPixelDensity.type = "range";
+sliderPixelDensity.min = "1";
+sliderPixelDensity.max = "100";
+sliderPixelDensity.value = "16";
+
+let pixelValue = sliderPixelDensity.value //send this to grid creation
+
+sliderPixelDensity.addEventListener("input", (event) => {
+    setPixelDensity(event.target.value); 
+});
+
+
+
+menu.appendChild(sliderPixelDensity);
+
+document.body.appendChild(menu);
+setPixelDensity(sliderPixelDensity.value);
 
 </script>
 </body>
