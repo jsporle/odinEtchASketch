@@ -1,3 +1,7 @@
+body {
+    display: flex;
+    flex-flow: row;
+}
 .grid-container {
     display: flex;
     flex-wrap: wrap;
@@ -13,4 +17,10 @@
     border: 1px solid black;
     box-sizing: border-box;
     flex: 0 0 6.25%;
+}
+
+.user-menu {
+    width: 300px;
+    background-color: lightgray;
+    border: 1px solid black;
 }
