@@ -20,13 +20,17 @@
 
         document.body.appendChild(container);
 
-// change colour on mouse over
-            
-function colourPanel(event) { //function to colour panel
-    if (event.target.classList.contains("grid-item")) {
+// drawing functionality            
+function colourPanel(event) { //left click draws, right click erases
+    if ((event.target.classList.contains("grid-item")) && (event.buttons === 1)) {
         event.target.style.background = "black";
+    } else if ((event.target.classList.contains("grid-item")) && (event.buttons === 2)) {
+        event.target.style.background = "white";
     }
-}
+};
+
+container.addEventListener("contextmenu", (event) => event.preventDefault()) 
+//stop menu coming up on right click
 
 container.addEventListener("mousedown", (event) => { //get first panel on click
     event.preventDefault(); //prevent click and drag in browser
@@ -34,10 +38,8 @@ container.addEventListener("mousedown", (event) => { //get first panel on click
 });
 
 container.addEventListener("mouseover", (event) => { //get mouse trail 
-    if (event.buttons === 1) { //only while left mouse is held
         colourPanel(event);
-    }    
-});
+    });
 
 </script>
 </body>
