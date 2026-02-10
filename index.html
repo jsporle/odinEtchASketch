@@ -11,17 +11,20 @@
 // 16x16 grid of square divs inside a container div
     const container = document.createElement("div");
     container.classList.add("grid-container");
-    
-        let gridCounter = 255
-       for (let gridCounter = 0; gridCounter < 256; gridCounter++) {
+        
+        for (let gridCounter = 0; gridCounter < 256; gridCounter++) {
             const gridPanel = document.createElement("div");
             gridPanel.classList.add("grid-item");
             container.appendChild(gridPanel);
-        }
+            }
 
         document.body.appendChild(container);
 
-//
+// change colour on mouse over
+container.addEventListener("mouseover", (event) => {
+    event.target.style.background = "Black";
+})
+
 </script>
 </body>
 </html>
