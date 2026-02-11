@@ -56,7 +56,12 @@ container.addEventListener("mouseover", (event) => { //get mouse trail
 
 //create menu section
 const menu = document.createElement("div");
-menu.classList.add("user-menu")
+menu.classList.add("user-menu");
+
+//menu title
+const menuTitle = document.createElement("h1");
+menuTitle.textContent = "SKTCH";
+menu.appendChild(menuTitle);
 
 //slider for user to choose pixel density up to 32px (100px was too extreme)
 const sliderPixelDensity = document.createElement("input");
@@ -123,6 +128,7 @@ labelColourBrightness.textContent = "Colour Brightness";
 menu.appendChild(sliderColourBrightness);
 menu.appendChild(labelColourBrightness);
 
+//clear canvas button
 const buttonReset = document.createElement("button");
 buttonReset.classList.add("button");
 buttonReset.textContent = "Clear Canvas"

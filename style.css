@@ -1,19 +1,31 @@
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Oswald:wght@200..700&display=swap');
 
 
 body {
     background: linear-gradient(to bottom, hsl(22, 66%, 63%), hsl(269, 18%, 55%));
     min-height: 100vh;
     font-family: "Oswald", sans-serif;
-    font-weight: 800;
+    font-weight: 200;
     font-size: 14px;
     display: flex;
     flex-flow: row;
 }
 
+h1 {
+    display: flex;
+    flex-grow: 1;
+    padding: 0px;
+    margin: 0px;
+    width: 100%;
+    justify-content: center;
+    font-family: "Doto", sans-serif;
+    font-size: 40px;
+}
+
 button {
     font-family: "Oswald", sans-serif;
     font-size: 16px;
+    font-weight: 200;
     margin-top: 20px;
     border: none;
     border-radius: 15px;
@@ -67,6 +79,7 @@ button:active{
 }
 
 .menu-labels {
+    font-weight: 200;
     margin-right: 5px;
     padding-bottom: 10px;
 }
