@@ -38,7 +38,7 @@ function colourPanel(event) { //left click draws, right click erases
     if ((event.target.classList.contains("grid-item")) && (event.buttons === 1)) {
         event.target.style.background = colourSelection;
     } else if ((event.target.classList.contains("grid-item")) && (event.buttons === 2)) {
-        event.target.style.background = "white";
+        event.target.style.background = "hsl(48, 14%, 93%)";
     }
 };
 
@@ -127,6 +127,37 @@ labelColourBrightness.textContent = "Colour Brightness";
 
 menu.appendChild(sliderColourBrightness);
 menu.appendChild(labelColourBrightness);
+
+
+
+//show grid tickbox
+const tickboxContainer = document.createElement("div");
+tickboxContainer.classList.add("tickbox-container");
+
+const tickboxShowGrid = document.createElement("input");
+tickboxShowGrid.classList.add("tickbox");
+tickboxShowGrid.type = "checkbox";
+tickboxShowGrid.checked = true;
+
+tickboxShowGrid.addEventListener("change", (e) => {
+    const allPanels = document.querySelectorAll(".grid-item");
+    allPanels.forEach(panel => {
+        if (e.target.checked) {
+            panel.style.border = "1px solid black";
+        } else {
+            panel.style.border = "none";
+        }
+    });
+});
+
+const labelTickbox = document.createElement("label");
+labelTickbox.classList.add("menu-labels");
+labelTickbox.textContent = "Show Grid";
+
+tickboxContainer.appendChild(tickboxShowGrid);
+tickboxContainer.appendChild(labelTickbox);
+
+menu.appendChild(tickboxContainer);
 
 //clear canvas button
 const buttonReset = document.createElement("button");
