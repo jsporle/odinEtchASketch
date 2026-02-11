@@ -123,6 +123,15 @@ labelColourBrightness.textContent = "Colour Brightness";
 menu.appendChild(sliderColourBrightness);
 menu.appendChild(labelColourBrightness);
 
+const buttonReset = document.createElement("button");
+buttonReset.classList.add("button");
+buttonReset.textContent = "Reset"
+
+buttonReset.addEventListener("click", () => {
+    setPixelDensity(sliderPixelDensity.value);
+});
+
+menu.appendChild(buttonReset);
 
 //helper function to update both sliders' properties at the same time
 function adjustColour() { 
@@ -130,10 +139,10 @@ function adjustColour() {
     sliderColourBrightness.style.background = colourSelection;
 }
 
-
 document.body.appendChild(menu);
 setPixelDensity(sliderPixelDensity.value);
 adjustColour()
+
 </script>
 </body>
 </html>
