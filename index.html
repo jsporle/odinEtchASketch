@@ -31,7 +31,7 @@ function setPixelDensity(pixelValue) {
 // drawing functionality            
 function colourPanel(event) { //left click draws, right click erases
     if ((event.target.classList.contains("grid-item")) && (event.buttons === 1)) {
-        event.target.style.background = "black";
+        event.target.style.background = colourSelection;
     } else if ((event.target.classList.contains("grid-item")) && (event.buttons === 2)) {
         event.target.style.background = "white";
     }
@@ -53,9 +53,9 @@ container.addEventListener("mouseover", (event) => { //get mouse trail
 const menu = document.createElement("div");
 menu.classList.add("user-menu")
 
-//slider for user to choose pixel density up to 100px
+//slider for user to choose pixel density up to 32px (100px was too extreme)
 const sliderPixelDensity = document.createElement("input");
-sliderPixelDensity.classList.add("pixel-density-slider");
+sliderPixelDensity.classList.add("slider-pixel-density");
 sliderPixelDensity.type = "range";
 sliderPixelDensity.min = "1";
 sliderPixelDensity.max = "32";
@@ -75,8 +75,25 @@ labelSliderPixelDensity.textContent = "Pixel Density";
 menu.appendChild(sliderPixelDensity);
 menu.appendChild(labelSliderPixelDensity);
 
+
+//slider to choose pen colour
+const sliderColourChooser = document.createElement("input");
+sliderColourChooser.classList.add("slider-colour-chooser");
+sliderColourChooser.type = "range";
+sliderColourChooser.min = "0";
+sliderColourChooser.max = "359";
+sliderColourChooser.value = "0";
+
+sliderColourChooser.addEventListener("input", (e) => {
+    const hue = e.target.value;
+    colourSelection = `hsl(${hue}, 100%, 50%)`;
+});
+
+menu.appendChild(sliderColourChooser);
+
 document.body.appendChild(menu);
 setPixelDensity(sliderPixelDensity.value);
+let colourSelection = "hsl(0, 100%, 50%)";
 
 </script>
 </body>
