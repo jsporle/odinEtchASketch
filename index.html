@@ -87,6 +87,7 @@ sliderColourChooser.value = "0";
 sliderColourChooser.addEventListener("input", (e) => {
     const hue = e.target.value;
     colourSelection = `hsl(${hue}, 100%, 50%)`;
+    e.target.style.background = colourSelection;
 });
 
 menu.appendChild(sliderColourChooser);
