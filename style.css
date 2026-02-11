@@ -10,6 +10,27 @@ body {
     display: flex;
     flex-flow: row;
 }
+
+button {
+    font-family: "Oswald", sans-serif;
+    font-size: 16px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 15px;
+    width: 100%;
+    background-color: hsl(0, 0%, 88%);
+}
+
+button:hover{
+    color: hsl(0, 0%, 100%);
+    background-color: hsl(0, 0%, 24%);
+}
+
+button:active{
+    color: hsl(51, 100%, 59%);
+    border: solid 1px hsl(51, 100%, 59%);
+}
+
 .grid-container {
     background: hsl(48, 14%, 93%);
     display: flex;
@@ -31,6 +52,7 @@ body {
 
 .user-menu {
     background-color: hsl(0, 0%, 83%);
+    border-radius: 15px;
     display: flex;
     flex-wrap: wrap;
     flex-flow: column;
@@ -50,6 +72,7 @@ body {
 }
 
 input[type=range] {
+    width: 90%;
     appearance: none;
     border-radius: 10px;
     cursor: pointer;
