@@ -1,4 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;900&display=swap');
+
+
 body {
+    font-family: "Oswald", sans-serif;
+    font-weight: 800;
     display: flex;
     flex-flow: row;
 }
@@ -20,7 +25,16 @@ body {
 }
 
 .user-menu {
-    width: 300px;
+    display: flex;
+    flex-wrap: wrap;
+    flex-flow: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    width: 150px;
+    padding: 15px;
     background-color: lightgray;
-    border: 1px solid black;
+}
+
+.menu-labels {
+    margin-right: 5px;
 }

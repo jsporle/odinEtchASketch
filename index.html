@@ -58,7 +58,7 @@ const sliderPixelDensity = document.createElement("input");
 sliderPixelDensity.classList.add("pixel-density-slider");
 sliderPixelDensity.type = "range";
 sliderPixelDensity.min = "1";
-sliderPixelDensity.max = "100";
+sliderPixelDensity.max = "32";
 sliderPixelDensity.value = "16";
 
 let pixelValue = sliderPixelDensity.value //send this to grid creation
@@ -67,9 +67,13 @@ sliderPixelDensity.addEventListener("input", (event) => {
     setPixelDensity(event.target.value); 
 });
 
+const labelSliderPixelDensity = document.createElement("label");
+labelSliderPixelDensity.classList.add("menu-labels");
+labelSliderPixelDensity.textContent = "Pixel Density";
 
 
 menu.appendChild(sliderPixelDensity);
+menu.appendChild(labelSliderPixelDensity);
 
 document.body.appendChild(menu);
 setPixelDensity(sliderPixelDensity.value);
