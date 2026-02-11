@@ -124,10 +124,9 @@ menu.appendChild(sliderColourBrightness);
 menu.appendChild(labelColourBrightness);
 
 
-//helper function to update both sliders' properties appearance at the same time
+//helper function to update both sliders' properties at the same time
 function adjustColour() { 
     colourSelection = `hsl(${currentHue}, 100%, ${currentBrightness}%)`;
-    sliderColourChooser.style.background = colourSelection;
     sliderColourBrightness.style.background = colourSelection;
 }
 

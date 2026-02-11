@@ -49,5 +49,5 @@ input[type=range] {
 }
 
 .slider-colour-chooser {
-    background: hsl(0, 100%, 50%);
+    background: linear-gradient(to right, red, yellow, lime, cyan, blue, magenta, red);
 }
