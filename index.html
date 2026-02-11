@@ -8,6 +8,11 @@
 </head>
 <body>
 <script>
+//defaults
+let currentHue = 0;
+let currentBrightness = 50;
+let colourSelection = `hsl(${currentHue}, 100%, ${currentBrightness})`;
+
 // 16x16 grid of square divs inside a container div
     const container = document.createElement("div");
     container.classList.add("grid-container");
@@ -84,18 +89,52 @@ sliderColourChooser.min = "0";
 sliderColourChooser.max = "359";
 sliderColourChooser.value = "0";
 
-sliderColourChooser.addEventListener("input", (e) => {
-    const hue = e.target.value;
-    colourSelection = `hsl(${hue}, 100%, 50%)`;
-    e.target.style.background = colourSelection;
+sliderColourChooser.addEventListener("input", (e) => { 
+    currentHue = e.target.value;
+    adjustColour();
 });
 
+//colour slider label
+const labelColourChooser = document.createElement("label");
+labelColourChooser.classList.add("menu-labels");
+labelColourChooser.textContent = "Pen Colour";
+
 menu.appendChild(sliderColourChooser);
+menu.appendChild(labelColourChooser);
+
+//slider to adjust colour brightness
+const sliderColourBrightness = document.createElement("input");
+sliderColourBrightness.classList.add("slider-colour-chooser");
+sliderColourBrightness.type = "range";
+sliderColourBrightness.min = "0";
+sliderColourBrightness.max = "100";
+sliderColourBrightness.value = "50";
+
+sliderColourBrightness.addEventListener("input", (e) => {
+    currentBrightness = e.target.value;
+    adjustColour(); 
+});
+
+//brightness slider label
+const labelColourBrightness = document.createElement("label");
+labelColourBrightness.classList.add("menu-labels");
+labelColourBrightness.textContent = "Colour Brightness";
+
+menu.appendChild(sliderColourBrightness);
+menu.appendChild(labelColourBrightness);
+
+
+//helper function to update both sliders' properties appearance at the same time
+function adjustColour() { 
+    colourSelection = `hsl(${currentHue}, 100%, ${currentBrightness}%)`;
+    sliderColourChooser.style.background = colourSelection;
+    sliderColourBrightness.style.background = colourSelection;
+}
+
 
 document.body.appendChild(menu);
 setPixelDensity(sliderPixelDensity.value);
-let colourSelection = "hsl(0, 100%, 50%)";
-
+adjustColour()
 </script>
 </body>
 </html>

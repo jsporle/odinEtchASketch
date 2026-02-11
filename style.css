@@ -4,6 +4,7 @@
 body {
     font-family: "Oswald", sans-serif;
     font-weight: 800;
+    font-size: 14px;
     display: flex;
     flex-flow: row;
 }
@@ -41,11 +42,12 @@ body {
 
 input[type=range] {
     appearance: none;
+    margin-top: 20px;
     border-radius: 10px;
     cursor: pointer;
     border: 1px solid darkgray;
 }
 
 .slider-colour-chooser {
-    
+    background: hsl(0, 100%, 50%);
 }
